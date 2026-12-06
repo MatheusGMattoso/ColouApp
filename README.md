@@ -18,6 +18,8 @@ E-commerce de adesivos para universitários e empresas.
 
 O `next.config.ts` já ativa `cacheComponents` e o React Compiler.
 
+Os diagramas da arquitetura planejada (visão geral, dados, checkout, upload, frete) estão em [docs/arquitetura.md](docs/arquitetura.md).
+
 ## Roadmap
 
 - [x] Scaffold Next.js + Tailwind
