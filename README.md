@@ -24,6 +24,7 @@ O `next.config.ts` já ativa `cacheComponents` e o React Compiler.
 - [x] Diretrizes do projeto e de segurança ([AGENTS.md](AGENTS.md))
 - [x] Repositório no GitHub
 - [x] Proteção da `main`, secret scanning e Dependabot ativos no GitHub
+- [x] CI no GitHub Actions (lint, typecheck, build, audit)
 - [ ] `.env.example` com as variáveis necessárias
 - [ ] Supabase: schema inicial, RLS e autenticação
 - [ ] Catálogo de produtos com imagens no R2
@@ -89,6 +90,7 @@ supabase/
    - `npm run build` passando, se a mudança mexer em rotas, configuração ou cache
    - Variável de ambiente nova adicionada ao `.env.example`
 4. Mudanças em autenticação, RLS, pagamentos, webhooks, uploads, segredos ou headers HTTP passam por `/security-review` no Claude Code antes do merge.
+5. Todo PR roda o CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)): lint, typecheck, build e `npm audit`. O merge só acontece com o CI verde.
 
 A lista completa está na seção *Definition of Done* do [AGENTS.md](AGENTS.md#definition-of-done).
 
