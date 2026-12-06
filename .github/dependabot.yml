@@ -61,6 +61,16 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "tailwindcss"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "@tailwindcss/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-config-next"
+        update-types: ["version-update:semver-major"]
+      # Major do TypeScript só depois de validar compatibilidade com o Next
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # @types/node acompanha a versão major do Node em produção (24), não a mais recente
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # Mantenha caso utilize workflows em .github/workflows além da integração da Vercel
   - package-ecosystem: "github-actions"
