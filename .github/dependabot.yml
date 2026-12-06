@@ -1,0 +1,72 @@
+# To get started with Dependabot version updates, you'll need to specify which
+# package ecosystems to update and where the package manifests are located.
+# Please see the documentation for all configuration options:
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    groups:
+      # Mantém Next.js 16, React 19 e Tailwind CSS v4 sincronizados
+      framework-e-ui:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+          - "react"
+          - "react-dom"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Agrupa SDKs de infraestrutura e pagamentos (Supabase, Stripe, R2/S3)
+      integracoes-e-sdk:
+        patterns:
+          - "@supabase/*"
+          - "stripe"
+          - "@aws-sdk/*"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Tipagem strict e ferramentas de lint/formatação
+      dev-e-types:
+        dependency-type: "development"
+        patterns:
+          - "typescript"
+          - "@types/*"
+          - "eslint*"
+          - "prettier*"
+        update-types:
+          - "minor"
+          - "patch"
+
+    # Evita que atualizações major quebrem o App Router ou o @theme do Tailwind v4
+    ignore:
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+
+  # Mantenha caso utilize workflows em .github/workflows além da integração da Vercel
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Sao_Paulo"
